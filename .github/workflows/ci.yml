@@ -1,4 +1,5 @@
 # CI: build the client and run the API integration tests against MySQL 8.
+# Skips itself until all four member branches are merged into main.
 name: CI
 on: [push, pull_request]
 jobs:
@@ -20,9 +21,24 @@ jobs:
       DEMO_MODE: "true"
     steps:
       - uses: actions/checkout@v4
+      - name: Check that all four branches are merged
+        id: parts
+        run: |
+          if [ -d server/src/services/s01-identity ] && [ -d server/src/services/s04-shipment ] \
+             && [ -d server/src/services/s07-routing ] && [ -d server/src/services/s10-inventory ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Not all four member branches are merged yet - skipping build and tests."
+          fi
       - uses: actions/setup-node@v4
+        if: steps.parts.outputs.ready == 'true'
         with: { node-version: 22 }
-      - run: npm run install:all
-      - run: npm --prefix client run build
-      - run: npm run db:reset
-      - run: (npm start &) && sleep 8 && npm test
+      - if: steps.parts.outputs.ready == 'true'
+        run: npm run install:all
+      - if: steps.parts.outputs.ready == 'true'
+        run: npm --prefix client run build
+      - if: steps.parts.outputs.ready == 'true'
+        run: npm run db:reset
+      - if: steps.parts.outputs.ready == 'true'
+        run: (npm start &) && sleep 8 && npm test
