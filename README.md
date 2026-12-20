@@ -101,5 +101,3 @@ server/
   test/api.test.js       integration tests
 docs/                    architecture map, deployment guide, demo video script
 ```
-
-See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for how every diagram maps to the code, **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for free hosting and **[docs/DEMO-VIDEO-SCRIPT.md](docs/DEMO-VIDEO-SCRIPT.md)** for the demo.
