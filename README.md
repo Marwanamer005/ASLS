@@ -2,8 +2,6 @@
 
 An intelligent logistics platform for delivery planning, fleet management, inventory and shipment tracking, built for **CSE251 Software Engineering** (Alamein International University). It implements the requirements, use cases, architecture (Levels 0–3), class diagrams after SOLID, DFDs and sequence diagrams from our project proposal.
 
-**Live website:** _add your Render URL here_ · **UI prototype:** _add your Figma link here_ · **Demo video:** _add link here_
-
 ## Team
 
 | ID | Name | Owns (subsystems) | Branch |
