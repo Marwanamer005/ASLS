@@ -6,12 +6,12 @@ An intelligent logistics platform for delivery planning, fleet management, inven
 
 ## Team
 
-| ID | Name | Scrum role | Owns (subsystems) | Branch |
-|---|---|---|---|---|
-| 24100142 | Omar Mustafa Yousry Elnainay | Product Owner | S1 Identity, S2 Analytics, S3 Settings (FR1–FR4) | `omar` |
-| 24100390 | Arsany Ehab Alfy Khalaf Mansour | Team Leader & Scrum Master | S4 Shipment, S5 Tracking, S6 Notification (FR5–FR8) | `arsany` |
-| 24100506 | Anas Abdelmoneim Khamis Mohamed Radwan | Developer | S7 Routing, S8 Prediction, S9 Fleet (FR9–FR12) | `anas` |
-| 23101901 | Marwan Mohamed Mostafa Amer | Developer | S10 Inventory, S11 Forecast, S12 Warehouse (FR13–FR16) | `marwan` |
+| ID | Name | Owns (subsystems) | Branch |
+|---|---|---|---|
+| 24100390 | Arsany Ehab Alfy Khalaf Mansour | S4 Shipment, S5 Tracking, S6 Notification (FR5–FR8) | `arsany` |
+| 24100142 | Omar Mustafa Yousry Elnainay | S1 Identity, S2 Analytics, S3 Settings (FR1–FR4) | `omar` |
+| 24100506 | Anas Abdelmoneim Khamis Mohamed Radwan | S7 Routing, S8 Prediction, S9 Fleet (FR9–FR12) | `anas` |
+| 23101901 | Marwan Mohamed Mostafa Amer | S10 Inventory, S11 Forecast, S12 Warehouse (FR13–FR16) | `marwan` |
 
 ## What it does
 
