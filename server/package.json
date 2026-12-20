@@ -1,0 +1,32 @@
+{
+  "name": "asls-server",
+  "version": "1.0.0",
+  "description": "ASLS API server",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/api.test.js",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:reset": "node db/setup.js reset",
+    "db:setup": "node db/setup.js ensure"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/functions": "^4.0.5",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "mysql2": "^3.27.0",
+    "pdfkit": "^0.21.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

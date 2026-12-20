@@ -1,0 +1,16 @@
+{
+  "name": "asls",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Smart Logistics Platform (ASLS) – CSE251 Software Engineering project",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build && npm --prefix server install --omit=dev",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "db:reset": "npm --prefix server run db:reset",
+    "test": "npm --prefix server test"
+  },
+  "engines": { "node": ">=20" }
+}

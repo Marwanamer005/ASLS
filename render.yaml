@@ -1,0 +1,20 @@
+# Render Blueprint – one free web service (API + built React app).
+# The MySQL database is on Aiven (see docs/DEPLOYMENT.md). Paste the Aiven
+# Service URI as DATABASE_URL when Render asks for it.
+services:
+  - type: web
+    name: asls
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

@@ -1,0 +1,28 @@
+# CI: build the client and run the API integration tests against MySQL 8.
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: asls
+          MYSQL_USER: asls
+          MYSQL_PASSWORD: asls
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-retries=20
+    env:
+      DATABASE_URL: mysql://asls:asls@127.0.0.1:3306/asls
+      JWT_SECRET: ci-secret
+      DEMO_MODE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run install:all
+      - run: npm --prefix client run build
+      - run: npm run db:reset
+      - run: (npm start &) && sleep 8 && npm test

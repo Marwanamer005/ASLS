@@ -1,0 +1,28 @@
+# Local run with Docker:  docker compose up --build   →  http://localhost:4000
+# MySQL is also exposed on localhost:3306 (user asls / password asls) for MySQL Workbench.
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: asls
+      MYSQL_USER: asls
+      MYSQL_PASSWORD: asls
+    ports: ["3306:3306"]
+    volumes: [mysqldata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uasls", "-pasls"]
+      interval: 5s
+      retries: 20
+  app:
+    build: .
+    restart: unless-stopped        # NFR3: a failed service restarts automatically
+    environment:
+      DATABASE_URL: mysql://asls:asls@db:3306/asls
+      JWT_SECRET: local-dev-secret
+      DEMO_MODE: "true"
+    ports: ["4000:4000"]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  mysqldata:
