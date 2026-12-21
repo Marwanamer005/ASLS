@@ -1,4 +1,4 @@
-// Leaflet map with OpenStreetMap/CARTO tiles. Draws warehouses, numbered
+// Leaflet map with OpenStreetMap tiles. Draws warehouses, numbered
 // stops, routes (polylines) and a live vehicle marker.
 import { MapContainer, TileLayer, Marker, Polyline, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -36,7 +36,8 @@ export default function MapView({ depots = [], stops = [], routes = [], vehicle,
   return (
     <div className={`map ${className}`}>
       <MapContainer center={[30.6, -97.5]} zoom={7} style={{ height: '100%', width: '100%' }} scrollWheelZoom={false}>
-        <TileLayer attribution='&copy; OpenStreetMap contributors &copy; CARTO' url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" />
+        <TileLayer attribution='&copy; OpenStreetMap contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19}
+          referrerPolicy="strict-origin-when-cross-origin" /* OSM blocks tiles without a Referer; helmet's page default is no-referrer */ />
         {routes.map((r, i) => (
           <Polyline key={i} positions={r.points} pathOptions={{ color: r.color || '#14a38b', weight: r.weight || 4, opacity: r.opacity ?? 0.85, dashArray: r.dashed ? '6 8' : undefined }} />
         ))}
