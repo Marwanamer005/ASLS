@@ -1,6 +1,6 @@
 # ASLS – AI Smart Logistics Platform
 
-**▶ [Watch the demo video](docs/ASLS%20Demo.mp4)** (MP4, 23 MB)
+**▶ [Watch the demo video](https://drive.google.com/file/d/1gfSmD1mKx-wreQ9Ei7Q0iaipVtMEFpXa/view?usp=sharing)** (Google Drive) · or download the [MP4 from this repo](docs/ASLS%20Demo.mp4) (23 MB)
 
 An intelligent logistics platform for delivery planning, fleet management, inventory and shipment tracking, built for **CSE251 Software Engineering** (Alamein International University). It implements the requirements, use cases, architecture (Levels 0–3), class diagrams after SOLID, DFDs and sequence diagrams from our project proposal.
 
